@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Jitu Bhayia!</title>
+  <style>
+    :root{
+      --pink:#ff9fb3;
+      --cream:#fff0e6;
+      --accent:#f48fb1;
+      --muted:#6b5662;
+      --glass: rgba(255,255,255,0.6);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--cream) 0%, #fff7f9 50%);
+      color:#3b2b2f;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:980px;margin:36px auto;padding:20px}
+    header.hero{background: linear-gradient(135deg, rgba(255,159,179,0.15), rgba(255,224,238,0.08));border-radius:18px; padding:28px; display:flex; gap:18px; align-items:center;box-shadow: 0 10px 30px rgba(243,208,217,0.35);border:1px solid rgba(244,166,179,0.18);}
+    .hero-left{flex:1}
+    .title{font-size:28px;margin:0;letter-spacing:0.2px}
+    .subtitle{margin:6px 0 0;color:var(--muted)}
+    .cake{width:160px;height:160px;border-radius:14px;background:linear-gradient(180deg,var(--pink),#ffd7e0);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(255,145,173,0.18);}
+    .cake h2{margin:0;font-size:18px;color:white;text-shadow:0 2px 6px rgba(0,0,0,0.15)}
+    .countdown{margin-top:10px;display:flex;gap:10px;align-items:center}
+    .countdown .pill{background:var(--glass);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.6);}
+    main.sections{margin-top:22px;display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .card{background:white;border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(203,160,173,0.12);border:1px solid rgba(0,0,0,0.03)}
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px;border:6px solid var(--cream)}
+    .wishes-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    .wish{background:linear-gradient(180deg,#fff,#fff0f5);padding:10px;border-radius:10px;border:1px solid rgba(244,166,179,0.14)}
+    .wish .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+    form.add-wish{display:flex;flex-direction:column;gap:8px}
+    input[type=text], textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);font-size:14px}
+    button{background:var(--accent);color:white;border:none;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+    button.secondary{background:transparent;color:var(--accent);border:1px solid rgba(244,166,179,0.2)}
+    aside.right{position:sticky;top:26px}
+    .notes{font-size:14px;color:var(--muted);line-height:1.5}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    @media (max-width:920px){main.sections{grid-template-columns:1fr} aside.right{position:relative;top:0}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-left">
+        <h1 class="title">Happy Birthday — <strong>Jitu Bhayia</strong></h1>
+        <p class="subtitle">A little site made with love. Open the gallery, read the memories and wishes — and don't forget to smile.</p>
+        <div class="countdown" id="status"></div>
+      </div>
+      <div class="cake" aria-hidden>
+        <h2>🎂 Celebrate!</h2>
+      </div>
+    </header>
+
+    <main class="sections">
+      <section>
+        <div class="card">
+          <h3>Memories — Gallery (placeholders)</h3>
+          <div class="gallery" id="gallery">
+            <img src="https://via.placeholder.com/600x400?text=Photo+1" alt="Photo placeholder 1">
+            <img src="https://via.placeholder.com/600x400?text=Photo+2" alt="Photo placeholder 2">
+            <img src="https://via.placeholder.com/600x400?text=Photo+3" alt="Photo placeholder 3">
+            <img src="https://via.placeholder.com/600x400?text=Photo+4" alt="Photo placeholder 4">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Wishes & Messages</h3>
+          <form class="add-wish" id="wishForm">
+            <input id="fromName" type="text" placeholder="Your name" />
+            <textarea id="wishText" rows="3" placeholder="Write your wish/message here..."></textarea>
+            <div style="display:flex;gap:8px">
+              <button type="submit">Add Wish</button>
+              <button type="button" class="secondary" id="clearWishes">Clear All</button>
+            </div>
+          </form>
+          <div class="wishes-list" id="wishes"></div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="card notes">
+          <h4>About this page</h4>
+          <p>This is a static HTML site with music. Host it free on GitHub Pages:</p>
+          <ol style="font-size:13px;color:var(--muted)">
+            <li>Create a GitHub account (if not already).</li>
+            <li>Create a new repository named <strong>jitu-birthday</strong>.</li>
+            <li>Upload this HTML file to that repo.</li>
+            <li>Go to Settings → Pages → set Branch to <strong>main</strong> & folder <strong>/ (root)</strong>.</li>
+            <li>After a minute, your site will be live at: <code>https://yourusername.github.io/jitu-birthday/</code></li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Made with ❤️ for <strong>Jitu Bhayia</strong>. Pink & Cream Theme. Music: Lofi Piano 🎵</footer>
+  </div>
+
+  <audio id="bgAudio" loop autoplay src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_84db2a2d7b.mp3?filename=calm-lofi-piano-112191.mp3"></audio>
+
+  <script>
+    const birthdayString = '2025-10-04';
+    function updateCountdown(){
+      const now = new Date();
+      const target = new Date(birthdayString);
+      const diff = target - now;
+      const status = document.getElementById('status');
+      if(diff<=0){status.innerHTML='<div class="pill">🎉 It\'s today! Happy Birthday!</div>'}
+      else{const days=Math.ceil(diff/(1000*60*60*24));status.innerHTML=`<div class='pill'>${days} days until birthday 🎂</div>`}
+    }
+    updateCountdown();
+
+    const WISH_KEY='jitu_bhayia_wishes_v1';
+    function loadWishes(){const raw=localStorage.getItem(WISH_KEY);let arr=[];try{arr=raw?JSON.parse(raw):[]}catch(e){arr=[]}const container=document.getElementById('wishes');container.innerHTML='';if(arr.length===0){container.innerHTML='<div style="color:var(--muted);font-size:13px">No wishes yet — add one above.</div>';return;}arr.slice().reverse().forEach(w=>{const el=document.createElement('div');el.className='wish';el.innerHTML=`<div class='meta'>from <strong>${w.from}</strong> — ${new Date(w.time).toLocaleString()}</div><div>${w.text}</div>`;container.appendChild(el);});}
+    function saveWish(from,text){const raw=localStorage.getItem(WISH_KEY);let arr=raw?JSON.parse(raw):[];arr.push({from,text,time:new Date().toISOString()});localStorage.setItem(WISH_KEY,JSON.stringify(arr));loadWishes();}
+    document.getElementById('wishForm').addEventListener('submit',e=>{e.preventDefault();const from=document.getElementById('fromName').value||'Anonymous';const text=document.getElementById('wishText').value||'';if(!text.trim())return alert('Please write a message.');saveWish(from,text);document.getElementById('fromName').value='';document.getElementById('wishText').value='';});
+    document.getElementById('clearWishes').addEventListener('click',()=>{if(confirm('Clear all wishes?')){localStorage.removeItem(WISH_KEY);loadWishes();}});
+    loadWishes();
+  </script>
+</body>
+</html>
